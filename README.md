@@ -14,6 +14,18 @@ export ANTHROPIC_AUTH_TOKEN="<YOUR_API_KEY>"
 python check_prompt_cache.py --model claude-sonnet-4-5
 ```
 
+### Extended Thinking & SSE Stream Continuity Check (`check_sse_thinking.py`)
+
+When running long repository refactors with Extended Thinking enabled, poorly configured reverse proxies often cut off SSE streams around 60–90s or silently drop `thinking_delta` / `signature_delta` blocks during format translation.
+
+Run `check_sse_thinking.py` (Python 3 stdlib only) to verify `text/event-stream` delivery, `thinking_delta`, `signature_delta`, and clean `message_stop` termination:
+
+```bash
+export ANTHROPIC_BASE_URL="https://nblol.cc"
+export ANTHROPIC_AUTH_TOKEN="<YOUR_API_KEY>"
+python check_sse_thinking.py --model claude-sonnet-4-20250514 --budget 2048
+```
+
 ## 2. 30-Second Setup (No Extra Tools Required)
 
 ### Claude Code CLI (macOS / Linux)
